@@ -1,0 +1,205 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * StockMaster Dark Theme - Landing Page Inspired
+   * Background: Dark Slate-Blue Gradient
+   * Primary: Cyan-Blue (from-cyan-500 to-blue-600)
+   * Accent: Purple shades for secondary actions
+   * Text: Light blue/white for readability on dark backgrounds
+   * Status Colors: Maintained for consistency
+  */
+  :root {
+    --background: 217 32% 17%;
+    --foreground: 210 40% 96%;
+
+    --card: 217 32% 22%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 217 32% 22%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 188 100% 50%;
+    --primary-foreground: 217 32% 17%;
+
+    --secondary: 217 32% 28%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 217 20% 50%;
+    --muted-foreground: 210 20% 70%;
+
+    --accent: 45 100% 50%;
+    --accent-foreground: 217 32% 17%;
+
+    --destructive: 0 78% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217 20% 30%;
+    --input: 217 32% 22%;
+    --ring: 188 100% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 217 32% 17%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 188 100% 50%;
+    --sidebar-primary-foreground: 217 32% 17%;
+    --sidebar-accent: 280 100% 50%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 217 20% 30%;
+    --sidebar-ring: 188 100% 50%;
+
+    --status-draft: 217 20% 50%;
+    --status-ready: 188 100% 50%;
+    --status-waiting: 33 100% 50%;
+    --status-done: 142 76% 36%;
+    --status-out-of-stock: 0 78% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-foreground;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer components {
+  .glass-effect {
+    @apply bg-slate-800/50 backdrop-blur-xl border border-blue-400/20 rounded-xl;
+  }
+
+  .glass-effect-lg {
+    @apply bg-slate-800/40 backdrop-blur-xl border border-blue-400/20 rounded-2xl;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent;
+  }
+
+  .gradient-cyan-blue {
+    @apply bg-gradient-to-r from-cyan-500 to-blue-600;
+  }
+
+  .gradient-cyan-blue-hover {
+    @apply hover:from-cyan-400 hover:to-blue-500;
+  }
+
+  .gradient-button {
+    @apply bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold rounded-lg transition-all duration-300 shadow-lg shadow-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/70 transform hover:scale-105;
+  }
+
+  .glow-cyan {
+    @apply shadow-lg shadow-cyan-500/50;
+  }
+
+  .glow-cyan-hover {
+    @apply hover:shadow-xl hover:shadow-cyan-500/70;
+  }
+
+  .glow-purple {
+    @apply shadow-lg shadow-purple-500/50;
+  }
+
+  .glow-purple-hover {
+    @apply hover:shadow-xl hover:shadow-purple-500/70;
+  }
+}
+
+@layer utilities {
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) translateX(0px);
+    }
+    25% {
+      transform: translateY(-20px) translateX(10px);
+    }
+    50% {
+      transform: translateY(-30px) translateX(-10px);
+    }
+    75% {
+      transform: translateY(-10px) translateX(5px);
+    }
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.5);
+    }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 1s ease-out;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  .animation-delay-1000 {
+    animation-delay: 1s;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-3000 {
+    animation-delay: 3s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+}
